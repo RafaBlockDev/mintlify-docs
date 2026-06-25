@@ -1,123 +1,154 @@
 ---
 title: "Quickstart"
-description: "Make your first Continuum AI API request in minutes"
+description: "Solicita tu primer análisis inmobiliario en menos de 5 minutos"
 ---
 
-## Get started in three steps
+## Tu primer análisis en tres pasos
 
-Get up and running with the Continuum AI API and make your first request.
-
-### Step 1: Get your API key
+### Paso 1: Obtén tu API key
 
 <AccordionGroup>
-  <Accordion icon="key" title="Create your Continuum AI account">
-    Sign up at the [Continuum AI dashboard](https://yourai.continuumai.app/) and navigate to **API Keys** in the sidebar. Click **Create API Key**, give it a name, and copy the key to a safe location.
+  <Accordion title="Solicita acceso a la API" icon="key">
+    Envía tu solicitud en [lands.continuumai.app](https://lands.continuumai.app/#solicitar). El equipo te enviará tu API key por email.
 
-    <Warning>Your API key is shown only once. Store it securely and never expose it in client-side code.</Warning>
+    <Warning>
+      Tu API key es personal y no debe exponerse en código del lado del cliente ni en repositorios públicos.
+    </Warning>
   </Accordion>
-  <Accordion icon="rectangle-terminal" title="Set up your environment">
-    Export your API key as an environment variable so you can use it in requests:
+
+  <Accordion title="Configura tu entorno" icon="rectangle-terminal">
+    Exporta tu key como variable de entorno:
 
     ```bash
-    export CONTINUUM_API_KEY="your-api-key-here"
+    export LANDS_API_KEY="tu-api-key-aqui"
     ```
 
-    <Tip>Add this to your shell profile (`.bashrc`, `.zshrc`) so it persists across sessions.</Tip>
+    <Tip>
+      Agrégala a tu `.env` o a tu perfil de shell (`.zshrc`, `.bashrc`) para que persista entre sesiones.
+    </Tip>
   </Accordion>
 </AccordionGroup>
 
-### Step 2: Make your first request
+### Paso 2: Crea un análisis
 
 <AccordionGroup>
-  <Accordion icon="code" title="Send a chat completion request">
-    Use `curl` to send your first request to the Continuum AI API:
-
+  <Accordion title="Con curl" icon="terminal">
     ```bash
-    curl -X POST https://api.continuumai.technology/v1/chat/completions \
-      -H "Authorization: Bearer $CONTINUUM_API_KEY" \
+    curl -X POST https://lands.continuumai.app/api/v1/analyses \
+      -H "Authorization: Bearer $LANDS_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "continuum-ultra",
-        "messages": [
-          {"role": "system", "content": "You are a helpful assistant."},
-          {"role": "user", "content": "Hello, Continuum AI!"}
-        ]
+        "address": "Av. Insurgentes Sur 1234, Benito Juárez, CDMX",
+        "property_type": "terreno",
+        "solutions": ["dictamen"]
       }'
     ```
 
-    You should receive a JSON response with the model's completion.
+    Recibirás un `job_id` para consultar el estado del análisis.
   </Accordion>
-  <Accordion icon="brands python" title="Use Python">
-    Make a request using Python's `requests` library:
 
+  <Accordion title="Con Python" icon="brands python">
     ```python
     import requests
-
+    
     response = requests.post(
-        "https://api.continuumai.technology/v1/chat/completions",
+        "https://lands.continuumai.app/api/v1/analyses",
         headers={
-            "Authorization": "Bearer your-api-key-here",
+            "Authorization": "Bearer tu-api-key-aqui",
             "Content-Type": "application/json"
         },
         json={
-            "model": "continuum-ultra",
-            "messages": [
-                {"role": "system", "content": "You are a helpful assistant."},
-                {"role": "user", "content": "Hello, Continuum AI!"}
-            ]
+            "address": "Av. Insurgentes Sur 1234, Benito Juárez, CDMX",
+            "property_type": "terreno",
+            "solutions": ["dictamen"]
         }
     )
+    
+    job = response.json()
+    print(job["job_id"])  # Guarda este ID para el siguiente paso
+    ```
+  </Accordion>
 
-    print(response.json()["choices"][0]["message"]["content"])
+  <Accordion title="Con JavaScript" icon="brands js">
+    ```javascript
+    const response = await fetch("https://lands.continuumai.app/api/v1/analyses", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer tu-api-key-aqui",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        address: "Av. Insurgentes Sur 1234, Benito Juárez, CDMX",
+        property_type: "terreno",
+        solutions: ["dictamen"]
+      })
+    });
+    
+    const { job_id } = await response.json();
+    console.log(job_id);
     ```
   </Accordion>
 </AccordionGroup>
 
-### Step 3: Explore models and features
+### Paso 3: Obtén el reporte
 
-<Accordion icon="rocket" title="Choose your models">
-  Continuum AI offers a range of proprietary models optimized for different tasks:
+<Accordion title="Consulta el estado y descarga el PDF" icon="file-pdf">
+  Los análisis se procesan de forma asíncrona. Consulta el estado con el `job_id`:
 
-  | Model | Best for |
-  |-------|----------|
-  | `continuum-ultra` | Flagship. Complex tasks, analysis, creative work |
-  | `continuum-turbo` | Low-latency, real-time applications |
-  | `continuum-pro` | Balanced performance and cost |
-  | `continuum-lite` | Simple tasks, classification, high volume |
-  | `continuum-reason` | Math, logic, multi-step reasoning |
-  | `continuum-embed-3` | Text embeddings for search and RAG |
-  | `continuum-vision-hd` | Image generation up to 2048x2048 |
-  | `continuum-voice-hd` | High-definition text-to-speech |
-  | `continuum-listen` | Speech-to-text transcription |
-  | `continuum-shield` | Content moderation (free) |
+  ```bash
+  curl https://lands.continuumai.app/api/v1/analyses/$JOB_ID \
+    -H "Authorization: Bearer $LANDS_API_KEY"
+  ```
 
-  See the full [Models catalog](/api-reference/models) for pricing, context windows, and capabilities.
+  Cuando el campo `status` sea `"completed"`, el campo `report_url` contendrá el enlace al PDF descargable.
+
+  | Estado | Descripción |
+  | --- | --- |
+  | `pending` | En cola, esperando procesamiento |
+  | `processing` | Recopilando datos y generando análisis |
+  | `completed` | Análisis listo — `report_url` disponible |
+  | `failed` | Error en el proceso — revisa `error_message` |
 </Accordion>
 
-## Next steps
+## Tipos de propiedad soportados
 
-Now that you have made your first request, explore these key areas:
+| `property_type` | Descripción |
+| --- | --- |
+| `terreno` | Lote baldío o en desarrollo |
+| `casa` | Vivienda unifamiliar |
+| `departamento` | Unidad en edificio multifamiliar |
+| `local` | Local comercial o nave industrial |
+
+## Soluciones disponibles
+
+| `solution` | Descripción |
+| --- | --- |
+| `dictamen` | Uso de suelo, normativa, servicios y valor/m² |
+| `financiero` | ROI, flujo de caja y comparables |
+| `proyecciones` | Escenarios a 5 y 10 años |
+| `renderings` | Vista de calle y renders del predio |
+| `mercado` | Precios, demanda y competencia por zona |
+
+## Siguientes pasos
 
 <CardGroup cols={2}>
+  <Card title="API Reference" icon="code" href="/api-reference/introduction">
+    Documentación completa de todos los endpoints.
+  </Card>
 
-<Card title="API reference" icon="code" href="/api-reference/introduction">
-  Explore all available endpoints, parameters, and response formats.
-</Card>
+  <Card title="Autenticación" icon="shield-halved" href="/api-reference/authentication">
+    Scopes, rotación de keys y mejores prácticas de seguridad.
+  </Card>
 
-<Card title="Chat completions" icon="message-bot" href="/api-reference/chat-completions">
-  Generate conversational responses with streaming and tool calling.
-</Card>
+  <Card title="Errores" icon="triangle-exclamation" href="/api-reference/errors">
+    Códigos de error y estrategias de reintento.
+  </Card>
 
-<Card title="Models" icon="robot" href="/api-reference/models">
-  Browse available models and choose the right one for your use case.
-</Card>
-
-<Card title="Error handling" icon="triangle-exclamation" href="/api-reference/errors">
-  Handle errors gracefully with retry strategies.
-</Card>
-
+  <Card title="Changelog" icon="clock-rotate-left" href="/changelog">
+    Novedades y actualizaciones de la plataforma.
+  </Card>
 </CardGroup>
 
 <Note>
-  **Need help?** Visit the [Continuum AI dashboard](https://yourai.continuumai.app/) for support or check the [API reference](/api-reference/introduction) for detailed endpoint documentation.
+  **¿Necesitas procesar múltiples propiedades?** Consulta cómo hacer solicitudes en lote para optimizar costos y tiempos de procesamiento.
 </Note>
