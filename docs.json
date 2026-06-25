@@ -1,16 +1,16 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Continuum AI",
+  "name": "Continuum Lands",
   "colors": {
-    "primary": "#FF5A1F",
-    "light": "#FF7A45",
-    "dark": "#FF5A1F"
+    "primary": "#6366f1",
+    "light": "#818cf8",
+    "dark": "#4f46e5"
   },
   "favicon": "/favicon.svg",
   "api": {
     "mdx": {
-      "server": "https://api.continuumai.technology",
+      "server": "https://lands.continuumai.app",
       "auth": {
         "method": "bearer"
       }
@@ -20,7 +20,10 @@
       "proxy": true
     },
     "examples": {
-      "languages": ["bash", "python", "javascript", "go"],
+      "languages": [
+        "bash",
+        "python",
+        "javascript""],
       "defaults": "required"
     }
   },
@@ -93,7 +96,194 @@
               "api-reference/usage-billing"
             ]
           }
-        ]
+        ],
+        "navigation": {
+          "global": {
+            "anchors": [
+              {
+                "anchor": "API Reference",
+                "icon": "code",
+                "href": "/api-reference/introduction"
+              },
+              {
+                "anchor": "Changelog",
+                "icon": "clock-rotate-left",
+                "href": "/changelog"
+              },
+              {
+                "anchor": "Status",
+                "icon": "signal",
+                "href": "https://status.continuumai.app"
+              }
+            ]
+          },
+          "tabs": [
+            {
+              "tab": "Guías",
+              "groups": [
+                {
+                  "group": "Primeros pasos",
+                  "pages": [
+                    "index",
+                    "quickstart",
+                    "development"
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "API Reference",
+              "groups": [
+                {
+                  "group": "Visión general",
+                  "pages": [
+                    "api-reference/introduction",
+                    "api-reference/authentication",
+                    "api-reference/models",
+                    "api-reference/errors"
+                  ]
+                },
+                {
+                  "group": "Text generation",
+                  "hidden": true,
+                  "pages": [
+                    "api-reference/responses",
+                    "api-reference/chat-completions"
+                  ]
+                },
+                {
+                  "group": "Embeddings & search",
+                  "hidden": true,
+                  "pages": [
+                    "api-reference/embeddings",
+                    "api-reference/vector-stores"
+                  ]
+                },
+                {
+                  "group": "Media",
+                  "hidden": true,
+                  "pages": [
+                    "api-reference/images",
+                    "api-reference/audio"
+                  ]
+                },
+                {
+                  "group": "Conversations",
+                  "hidden": true,
+                  "pages": [
+                    "api-reference/threads"
+                  ]
+                },
+                {
+                  "group": "Data & training",
+                  "hidden": true,
+                  "pages": [
+                    "api-reference/files",
+                    "api-reference/fine-tuning",
+                    "api-reference/batches"
+                  ]
+                },
+                {
+                  "group": "Safety & usage",
+                  "hidden": true,
+                  "pages": [
+                    "api-reference/moderations",
+                    "api-reference/usage-billing"
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "API en Español",
+              "hidden": true,
+              "groups": [
+                {
+                  "group": "Descripción general",
+                  "pages": [
+                    "es/introduccion",
+                    "es/autenticacion",
+                    "es/modelos",
+                    "es/errores"
+                  ]
+                },
+                {
+                  "group": "Generación de texto",
+                  "pages": [
+                    "es/responses",
+                    "es/chat-completions"
+                  ]
+                },
+                {
+                  "group": "Embeddings y búsqueda",
+                  "pages": [
+                    "es/embeddings",
+                    "es/vector-stores"
+                  ]
+                },
+                {
+                  "group": "Media",
+                  "pages": [
+                    "es/imagenes",
+                    "es/audio"
+                  ]
+                },
+                {
+                  "group": "Conversaciones",
+                  "pages": [
+                    "es/threads"
+                  ]
+                },
+                {
+                  "group": "Datos y entrenamiento",
+                  "pages": [
+                    "es/archivos",
+                    "es/fine-tuning",
+                    "es/lotes"
+                  ]
+                },
+                {
+                  "group": "Seguridad y uso",
+                  "pages": [
+                    "es/moderaciones",
+                    "es/uso-facturacion"
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "Changelog",
+              "groups": [
+                {
+                  "group": "Changelog",
+                  "pages": [
+                    "changelog"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "navbar": {
+          "primary": {
+            "type": "button",
+            "label": "Solicitar análisis",
+            "href": "https://lands.continuumai.app/#solicitar"
+          }
+        },
+        "contextual": {
+          "options": [
+            "copy",
+            "view",
+            "claude"
+          ],
+          "display": "header"
+        },
+        "footer": {
+          "socials": {
+            "x": "https://x.com/continuum_ai",
+            "linkedin": "https://linkedin.com/company/continuum-ai"
+          }
+        }
       },
       {
         "tab": "API en Español",
@@ -212,5 +402,6 @@
       "github": "https://github.com/continuum-ai",
       "linkedin": "https://linkedin.com/company/continuum-ai"
     }
-  }
+  },
+  "description": "Documentación oficial de la API de Continuum Lands — dictámenes, análisis financiero, proyecciones, renderings y estudios de mercado para bienes raíces en México."
 }

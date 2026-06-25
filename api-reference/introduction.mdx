@@ -1,12 +1,141 @@
 ---
-title: "API Reference"
-description: "Build intelligent applications with the Continuum AI API"
+title: "Referencia de API"
+description: "Referencia completa de la API de Continuum Lands"
 icon: "code"
 ---
 
-# Build with Continuum AI
+# API de Continuum Lands
 
-The Continuum AI API gives you access to powerful proprietary language models, embeddings, image generation, audio processing, and more through a single, unified interface. Continuum AI handles model optimization and delivers consistent, high-performance results.
+La API de Continuum Lands te permite generar análisis inmobiliarios profesionales de forma programática. Envía una dirección, elige las soluciones que necesitas y recibe un reporte en PDF con datos en tiempo real.
+
+<Note>
+  Todos los endpoints requieren autenticación por API key. Consulta la guía de [Autenticación](/api-reference/authentication) para comenzar.
+</Note>
+
+## Base URL
+
+```bash
+https://lands.continuumai.app/api/v1
+```
+
+## Endpoints principales
+
+<CardGroup cols={2}>
+  <Card title="Crear análisis" icon="plus" href="/api-reference/authentication">
+    `POST /analyses` — Inicia un nuevo análisis para una propiedad.
+  </Card>
+
+  <Card title="Estado del análisis" icon="loader" href="/api-reference/authentication">
+    `GET /analyses/{id}` — Consulta el estado y progreso del job.
+  </Card>
+
+  <Card title="Obtener reporte" icon="file-pdf" href="/api-reference/authentication">
+    `GET /analyses/{id}/report` — Descarga el PDF generado.
+  </Card>
+
+  <Card title="Listar análisis" icon="list" href="/api-reference/authentication">
+    `GET /analyses` — Lista todos tus análisis con filtros y paginación.
+  </Card>
+
+  <Card title="Autenticación" icon="shield-halved" href="/api-reference/authentication">
+    API keys, scopes y mejores prácticas de seguridad.
+  </Card>
+
+  <Card title="Errores" icon="triangle-exclamation" href="/api-reference/errors">
+    Códigos de error y estrategias de reintento.
+  </Card>
+</CardGroup>
+
+## Flujo de un análisis
+
+```mermaid
+flowchart LR
+    A[Tu App] -->|POST /analyses| B[API Lands]
+    B --> C[Job en cola]
+    C --> D[Pipeline de IA]
+    D --> E[Recopilación de datos]
+    E --> F[Análisis multivariable]
+    F --> G[Generación del PDF]
+    G --> H[status: completed]
+    H -->|GET /analyses/id/report| A
+```
+
+## Estructura de un análisis
+
+<CodeGroup>
+
+```json Request
+{
+  "address": "Av. Insurgentes Sur 1234, Benito Juárez, CDMX",
+  "property_type": "terreno",
+  "solutions": ["dictamen", "financiero"],
+  "metadata": {
+    "client_ref": "proyecto-torres-2026"
+  }
+}
+```
+
+```json Response (202 Accepted)
+{
+  "job_id": "job_01j9kx...",
+  "status": "pending",
+  "solutions": ["dictamen", "financiero"],
+  "estimated_minutes": 3,
+  "created_at": "2026-06-25T12:00:00Z"
+}
+```
+
+```json Status Response
+{
+  "job_id": "job_01j9kx...",
+  "status": "completed",
+  "report_url": "https://lands.continuumai.app/reports/job_01j9kx.pdf",
+  "expires_at": "2026-07-25T12:00:00Z"
+}
+```
+
+</CodeGroup>
+
+## Estados del job
+
+| Estado | Descripción |
+| --- | --- |
+| `pending` | En cola, esperando procesamiento |
+| `processing` | Recopilando datos y generando análisis |
+| `completed` | Análisis listo — `report_url` disponible |
+| `failed` | Error en el proceso — revisa `error_message` |
+
+## Rate limits
+
+| Plan | Solicitudes / minuto | Análisis / mes |
+| --- | --: | --: |
+| Starter | 10 | 50 |
+| Pro | 60 | 500 |
+| Enterprise | Custom | Custom |
+
+<Tip>
+  Cuando excedas el rate limit recibirás un `429 Too Many Requests`. Implementa exponential backoff con un mínimo de 1 segundo entre reintentos.
+</Tip>
+
+## Siguientes pasos
+
+<CardGroup cols={2}>
+  <Card title="Autenticación" icon="key" href="/api-reference/authentication">
+    Configura tu API key y asegura tus requests.
+  </Card>
+
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Solicita tu primer análisis en menos de 5 minutos.
+  </Card>
+
+  <Card title="Errores" icon="triangle-exclamation" href="/api-reference/errors">
+    Maneja errores correctamente en producción.
+  </Card>
+
+  <Card title="Changelog" icon="clock-rotate-left" href="/changelog">
+    Novedades y actualizaciones de la plataforma.
+  </Card>
+</CardGroup>
 
 <Note>
   All API endpoints require authentication via an API key. See the [Authentication](/api-reference/authentication) guide to get started.
@@ -18,42 +147,55 @@ The Continuum AI API gives you access to powerful proprietary language models, e
   <Card title="Authentication" icon="shield-halved" href="/api-reference/authentication">
     API keys, tokens, and security best practices.
   </Card>
+
   <Card title="Models" icon="robot" href="/api-reference/models">
     Browse all available models and their capabilities.
   </Card>
+
   <Card title="Chat Completions" icon="message-bot" href="/api-reference/endpoint/chat-completions">
     Generate conversational responses with streaming support.
   </Card>
+
   <Card title="Responses" icon="wand-magic-sparkles" href="/api-reference/endpoint/responses">
     Structured output generation and function calling.
   </Card>
+
   <Card title="Embeddings" icon="brain" href="/api-reference/endpoint/embeddings">
     Convert text into numerical vector representations.
   </Card>
+
   <Card title="Images" icon="image" href="/api-reference/endpoint/images">
     Generate and edit images from text prompts.
   </Card>
+
   <Card title="Audio" icon="headphones" href="/api-reference/endpoint/audio">
     Speech-to-text, text-to-speech, and audio translation.
   </Card>
+
   <Card title="Threads" icon="messages" href="/api-reference/endpoint/threads">
     Manage multi-turn conversation threads.
   </Card>
+
   <Card title="Files" icon="folder-open" href="/api-reference/endpoint/files">
     Upload and manage files for use with the API.
   </Card>
+
   <Card title="Fine-tuning" icon="sliders" href="/api-reference/endpoint/fine-tuning">
     Customize models with your own training data.
   </Card>
+
   <Card title="Vector Stores" icon="database" href="/api-reference/endpoint/vector-stores">
     Store and search over vector embeddings.
   </Card>
+
   <Card title="Batches" icon="layer-group" href="/api-reference/endpoint/batches">
     Submit large-scale requests for async processing.
   </Card>
+
   <Card title="Moderations" icon="shield-check" href="/api-reference/endpoint/moderations">
     Classify content for policy compliance.
   </Card>
+
   <Card title="Usage & Billing" icon="chart-bar" href="/api-reference/endpoint/usage">
     Monitor token consumption and costs.
   </Card>
@@ -87,13 +229,16 @@ https://api.continuumai.technology/v1
 For example, to list available models:
 
 <RequestExample>
+
 ```bash cURL
 curl https://api.continuumai.technology/v1/models \
   -H "Authorization: Bearer sk-proj-your-api-key"
 ```
+
 </RequestExample>
 
 <ResponseExample>
+
 ```json Response
 {
   "data": [
@@ -106,6 +251,7 @@ curl https://api.continuumai.technology/v1/models \
   "status": 200
 }
 ```
+
 </ResponseExample>
 
 ## Project structure
@@ -157,12 +303,12 @@ curl https://api.continuumai.technology/v1/models \
 
 Continuum AI enforces rate limits to ensure fair usage and platform stability. Limits are applied per API key using a sliding window algorithm.
 
-| Tier       | Requests per second | Requests per minute | Tokens per minute |
-|------------|--------------------:|--------------------:|------------------:|
-| Free       | 1                   | 20                  | 40,000            |
-| Pro        | 10                  | 500                 | 1,000,000         |
-| Business   | 50                  | 5,000               | 10,000,000        |
-| Enterprise | Custom              | Custom              | Custom            |
+| Tier | Requests per second | Requests per minute | Tokens per minute |
+| --- | --: | --: | --: |
+| Free | 1 | 20 | 40,000 |
+| Pro | 10 | 500 | 1,000,000 |
+| Business | 50 | 5,000 | 10,000,000 |
+| Enterprise | Custom | Custom | Custom |
 
 <Tip>
   When you exceed your rate limit, the API returns a `429 Too Many Requests` response. Use exponential backoff to retry. See the [Errors](/api-reference/errors) guide for details.
@@ -170,7 +316,7 @@ Continuum AI enforces rate limits to ensure fair usage and platform stability. L
 
 Rate limit headers are included in every response:
 
-```
+```text
 X-RateLimit-Limit: 500
 X-RateLimit-Remaining: 498
 X-RateLimit-Reset: 1711152000
@@ -253,7 +399,7 @@ curl https://api.continuumai.technology/v1/chat/completions \
 
 Each SSE event contains a JSON chunk:
 
-```
+```text
 data: {"id":"chatcmpl-abc123","choices":[{"delta":{"content":"Hello"},"index":0}]}
 
 data: {"id":"chatcmpl-abc123","choices":[{"delta":{"content":"!"},"index":0}]}
@@ -267,12 +413,15 @@ data: [DONE]
   <Card title="Get your API key" icon="key" href="/api-reference/authentication">
     Set up authentication and make your first request.
   </Card>
+
   <Card title="Explore models" icon="robot" href="/api-reference/models">
     Choose the right model for your use case.
   </Card>
+
   <Card title="Error handling" icon="triangle-exclamation" href="/api-reference/errors">
     Handle errors gracefully in production.
   </Card>
+
   <Card title="Quickstart" icon="rocket" href="/quickstart">
     Follow the step-by-step integration guide.
   </Card>
